@@ -1,0 +1,36 @@
+{% extends 'layout.html' %}
+{% block content %}
+<h2>Ticket Details</h2>
+
+<p><b>Subject:</b> {{ ticket.subject }}</p>
+<p><b>Description:</b> {{ ticket.description }}</p>
+<p><b>Category:</b> {{ ticket.category }}</p>
+<p><b>Status:</b> {{ ticket.status }}</p>
+<p><b>Created At:</b> {{ ticket.created_at }}</p>
+
+{% if user.role == 'admin' or user.role == 'agent' %}
+    <h3>Update Ticket</h3>
+    <form method="POST">
+        {% csrf_token %}
+        <label>Status:</label>
+        <select name="status">
+            <option value="Open" {% if ticket.status == 'Open' %}selected{% endif %}>Open</option>
+            <option value="In Progress" {% if ticket.status == 'In Progress' %}selected{% endif %}>In Progress</option>
+            <option value="Resolved" {% if ticket.status == 'Resolved' %}selected{% endif %}>Resolved</option>
+            <option value="Closed" {% if ticket.status == 'Closed' %}selected{% endif %}>Closed</option>
+        </select><br><br>
+
+        <label>Assign to Agent:</label>
+        <select name="assigned_to">
+            <option value="">None</option>
+            {% for agent in agents %}
+                <option value="{{ agent.id }}" {% if ticket.assigned_to and ticket.assigned_to.id == agent.id %}selected{% endif %}>{{ agent.username }}</option>
+            {% endfor %}
+        </select><br><br>
+
+        <button type="submit">Update</button>
+    </form>
+{% endif %}
+
+<a href="{% url 'dashboard' %}">Back to Dashboard</a>
+{% endblock %}

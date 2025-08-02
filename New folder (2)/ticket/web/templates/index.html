@@ -1,0 +1,10 @@
+{% extends 'layout.html' %}
+{% block content %}
+<h2>Welcome to QuickDesk</h2>
+<p>This is a simple Ticket Management System.</p>
+{% if not user.is_authenticated %}
+    <a href="{% url 'register' %}">Register</a> | <a href="{% url 'login' %}">Login</a>
+{% else %}
+    <a href="{% url 'dashboard' %}">Go to Dashboard</a>
+{% endif %}
+{% endblock %}
