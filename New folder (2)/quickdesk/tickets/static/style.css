@@ -1,0 +1,112 @@
+/* ✅ Global Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* ✅ Body Styling */
+body {
+    background: #f5f6fa;
+    color: #2f3640;
+    padding: 20px;
+}
+
+/* ✅ Header */
+h1 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #273c75;
+}
+
+/* ✅ Navigation / User info */
+header, nav, .top-bar {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+a {
+    color: #0984e3;
+    text-decoration: none;
+    margin: 0 10px;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* ✅ Flash Messages */
+.flash, .messages {
+    background: #74b9ff;
+    color: #fff;
+    padding: 8px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    text-align: center;
+}
+
+/* ✅ Container */
+.container {
+    max-width: 800px;
+    margin: auto;
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+/* ✅ Forms */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+input, textarea, select, button {
+    padding: 10px;
+    border: 1px solid #dcdde1;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+button {
+    background: #0984e3;
+    color: #fff;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #74b9ff;
+}
+
+/* ✅ Tables */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th, td {
+    border: 1px solid #dcdde1;
+    padding: 8px;
+    text-align: left;
+}
+
+th {
+    background: #273c75;
+    color: #fff;
+}
+
+tr:nth-child(even) {
+    background: #f1f2f6;
+}
+
+/* ✅ Ticket Detail Page */
+.ticket-detail {
+    padding: 10px;
+    background: #f1f2f6;
+    border-radius: 6px;
+}
